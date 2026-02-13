@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú tipo libro</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  
+<div class="libro">
+
+    <input type="radio" name="pagina" id="p1" checked>
+    <input type="radio" name="pagina" id="p2">
+    <input type="radio" name="pagina" id="p3">
+
+    <!-- Página 1 -->
+    <div class="pagina pagina1">
+        <iframe title="portada"
+        src="portada.html"></iframe>
+        <label for="p2" class="siguiente">➡</label>
+    </div>
+    <!-- Página 2 -->
+<div class="pagina pagina2">
+    <label for="p1" class="anterior">⬅</label>
+
+    <iframe title="portada 1"
+    id="floresFrame" src="Flores intento 4.html"></iframe>
+
+    <label for="p3" class="siguiente" onclick="recargarFlores()">➡</label>
+</div>
+
+    <!-- Página 3 -->
+    <div class="pagina pagina3">
+        <label for="p2" class="anterior">⬅</label>
+        <iframe title="flores2"
+        src="flores2.html"></iframe>
+    </div>
+
+</div>
+<script>
+function recargarFlores() {
+    const iframe = document.getElementById("floresFrame");
+    iframe.src = iframe.src; // reinicia la animación
+}
+</script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,59 @@
+body {
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.libro {
+    position: relative;
+    width: 1300px;
+    height: 800px;
+    margin: 50px auto;
+    perspective: 2500px;
+}
+
+input {
+    display: none;
+}
+
+.pagina {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    transform-origin: left;
+    transition: transform 1s;
+}
+
+.pagina iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.pagina1 { z-index: 3; }
+.pagina2 { z-index: 2; }
+.pagina3 { z-index: 1; }
+
+/* Animación de páginas */
+#p2:checked ~ .pagina1 {
+    transform: rotateY(-180deg);
+}
+
+#p3:checked ~ .pagina1,
+#p3:checked ~ .pagina2 {
+    transform: rotateY(-180deg);
+}
+
+/* Botones */
+.siguiente, .anterior {
+    position: absolute;
+    bottom: 20px;
+    font-size: 85px;
+    cursor: pointer;
+    user-select: none;
+    color: #fff;
+}
+
+.siguiente { right: 15px; }
+.anterior { left: 15px; }
